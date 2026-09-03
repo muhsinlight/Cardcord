@@ -1,0 +1,23 @@
+{
+  "name": "trello-discord-webhook",
+  "version": "1.0.0",
+  "description": "Trello panosundaki kart hareketlerini Discord kanalına ileten webhook servisi",
+  "main": "src/server.js",
+  "type": "commonjs",
+  "scripts": {
+    "start": "node src/server.js",
+    "dev": "node --watch src/server.js",
+    "trello:setup": "node scripts/create-trello-webhook.js"
+  },
+  "dependencies": {
+    "dotenv": "^16.4.7",
+    "express": "^4.21.2"
+  },
+  "keywords": [
+    "trello",
+    "discord",
+    "webhook"
+  ],
+  "author": "",
+  "license": "MIT"
+}
