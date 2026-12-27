@@ -34,9 +34,17 @@ async function createTrelloWebhook() {
     return;
   }
 
-  const callbackUrl = PUBLIC_CALLBACK_URL.endsWith('/webhook')
-    ? PUBLIC_CALLBACK_URL
-    : `${PUBLIC_CALLBACK_URL.replace(/\/$/, '')}/webhook`;
+  let callback;
+  try {
+    callback = new URL(PUBLIC_CALLBACK_URL);
+  } catch {
+    console.error('❌ HATA: PUBLIC_CALLBACK_URL geçerli bir URL olmalı.');
+    process.exitCode = 1;
+    return;
+  }
+  const path = callback.pathname.replace(/\/+$/, '');
+  callback.pathname = path.endsWith('/webhook') ? path : `${path}/webhook`;
+  const callbackUrl = callback.toString();
 
   console.log(`📡 Hedef Webhook URL: ${callbackUrl}`);
 
